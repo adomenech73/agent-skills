@@ -1,0 +1,7 @@
+# Minimal single-node Kind cluster for disposable RustFS integration testing.
+# Port-forwarding is preferred; this config does not expose host ports.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: rustfs-dev
+nodes:
+  - role: control-plane

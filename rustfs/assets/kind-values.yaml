@@ -1,0 +1,67 @@
+# Disposable RustFS SNSD configuration for a vanilla Kind cluster.
+# Create an existing Secret named rustfs-credentials before installing.
+# Data lives in emptyDir and is lost when the Pod is replaced.
+image:
+  rustfs:
+    tag: "1.0.6"
+
+replicaCount: 1
+mode:
+  standalone:
+    enabled: true
+  distributed:
+    enabled: false
+
+secret:
+  existingSecret: rustfs-credentials
+
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: false
+
+config:
+  rustfs:
+    console_enable: "true"
+    obs_log_directory: ""
+    obs_environment: development
+
+storageclass:
+  dataStorageSize: ""
+  logStorageSize: ""
+
+extraVolumes:
+  - name: data
+    emptyDir: {}
+
+extraVolumeMounts:
+  - name: data
+    mountPath: /data
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+initContainer:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+
+serviceAccount:
+  automount: false
+
+affinity:
+  podAntiAffinity:
+    enabled: false
+
+pdb:
+  create: false
