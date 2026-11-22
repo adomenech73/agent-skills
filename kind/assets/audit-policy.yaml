@@ -1,0 +1,6 @@
+# Kubernetes API audit policy for kind's file audit backend.
+# Adjust levels and rules to the workload's security and retention requirements.
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+  - level: Metadata

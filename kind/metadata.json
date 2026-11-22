@@ -1,0 +1,12 @@
+{
+  "version": "0.33.0",
+  "organization": "Community",
+  "date": "November 2026",
+  "abstract": "Operational guidance for creating, configuring, operating, troubleshooting, and contributing to local Kubernetes clusters with kind.",
+  "references": [
+    "https://kind.sigs.k8s.io/",
+    "https://kind.sigs.k8s.io/docs/",
+    "https://github.com/kubernetes-sigs/kind",
+    "https://github.com/kubernetes-sigs/kind/releases"
+  ]
+}

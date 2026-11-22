@@ -1,0 +1,9 @@
+# Three-node kind cluster for local development.
+# Use: kind create cluster --name dev --config cluster.multi-node.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: dev
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
