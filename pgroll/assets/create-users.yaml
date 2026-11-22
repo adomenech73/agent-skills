@@ -1,0 +1,15 @@
+# Initial table creation. Use --complete because there is no previous version
+# that must remain available to clients.
+operations:
+  - create_table:
+      name: users
+      columns:
+        - name: id
+          type: serial
+          pk: true
+        - name: name
+          type: varchar(255)
+          unique: true
+        - name: description
+          type: text
+          nullable: true

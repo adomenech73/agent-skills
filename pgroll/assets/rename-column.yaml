@@ -1,0 +1,7 @@
+# Logical rename through pgroll's versioned schemas. Complete after all old
+# clients have drained; up/down expressions are unnecessary for a rename.
+operations:
+  - rename_column:
+      table: users
+      from: description
+      to: bio

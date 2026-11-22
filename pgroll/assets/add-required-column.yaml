@@ -1,0 +1,9 @@
+# Adds a non-null column and derives its initial value during the expand phase.
+# Review the SQL expression for NULLs, errors, volatility, and write semantics.
+operations:
+  - alter_column:
+      table: users
+      column: description
+      nullable: false
+      up: "CASE WHEN description IS NULL THEN 'description for ' || name ELSE description END"
+      down: description
