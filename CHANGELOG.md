@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17
+
+### Added
+
+- pglogical skill targeting the observed Azure extension version 2.4.6.
+- Azure Flexible Server installation, provider/subscriber configuration, diagnostic workflow, least-privilege guidance, and deployment checklists.
+
 ## 2026-11-22
 
 ### Added

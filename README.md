@@ -9,6 +9,7 @@ Reusable GitHub Copilot Agent Skills for local development and cloud-native oper
 | [`kind`](kind/SKILL.md) | Create, configure, and troubleshoot local Kubernetes clusters with kind | 0.33.0 |
 | [`granian`](granian/SKILL.md) | Run and tune Granian ASGI, RSGI, and WSGI servers | 2.8.9 |
 | [`pgroll`](pgroll/SKILL.md) | Design zero-downtime, reversible PostgreSQL migrations | 0.16.3 |
+| [`pglogical`](pglogical/SKILL.md) | Install and troubleshoot pglogical on Azure PostgreSQL Flexible Server | 2.4.6 |
 | [`rustfs`](rustfs/SKILL.md) | Deploy and operate RustFS, including a local Kind workflow | 1.0.6 |
 
 ## Install for Your User
@@ -53,6 +54,7 @@ Each skill follows the Agent Skills format and has a matching directory/frontmat
 python3 /path/to/skill-master/scripts/quick_validate_skill.py kind
 python3 /path/to/skill-master/scripts/quick_validate_skill.py granian
 python3 /path/to/skill-master/scripts/quick_validate_skill.py pgroll
+python3 /path/to/skill-master/scripts/quick_validate_skill.py pglogical
 python3 /path/to/skill-master/scripts/quick_validate_skill.py rustfs
 ```
 
