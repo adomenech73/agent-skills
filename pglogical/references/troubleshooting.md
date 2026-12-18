@@ -79,6 +79,14 @@ Use an approved client-side logical replication protocol test for `IDENTIFY_SYST
 
 ## Subscriber Log Workflow
 
+Use [the Azure log tracing runbook](../assets/azure-log-trace.md) for the
+copy-ready sequence. It records original parameter values before enabling
+download or connection logging, waits for server logs to become available,
+narrows the evidence to pglogical and privilege failures, and restores the
+captured values rather than assuming they were originally `off`.
+
+The minimal collection sequence is:
+
 ```bash
 az postgres flexible-server parameter set \
   --resource-group "$RESOURCE_GROUP" \
@@ -95,9 +103,21 @@ az postgres flexible-server server-logs download \
   --resource-group "$RESOURCE_GROUP" \
   --server-name "$SERVER" \
   --name "$LOG_FILE"
+
+grep -inE \
+  "pglogical|$SUBSCRIPTION_NAME|ERROR|FATAL|permission denied|background worker" \
+  postgresql_*.log
+
+grep -inE -C 5 \
+  "pglogical|$SUBSCRIPTION_NAME|ERROR|FATAL|permission denied" \
+  postgresql_*.log
 ```
 
-The list may initially be empty. Wait for collection and retry rather than concluding no failure occurred.
+The list may initially be empty. Wait several minutes and retry rather than
+concluding no failure occurred. Optional `log_connections` and
+`log_disconnections` settings can establish which identity reaches the server,
+but they increase logging volume and may expose connection metadata. Enable
+them only for a bounded diagnostic window and restore the prior values.
 
 Search locally downloaded logs only for relevant timestamps and errors; avoid pasting entire files. The decisive observed sequence was:
 
@@ -177,5 +197,7 @@ For Microsoft support, provide:
 5. node/slot/sync status output;
 6. function owner, ACL, `has_function_privilege`, and role membership;
 7. exact timestamped log lines;
-8. network and replication protocol test summary;
-9. explicit confirmation whether `azure_pg_admin` was temporarily granted.
+8. the exact log filename and time window;
+9. the grep pattern and enough preceding/following lines to show the failed worker statement;
+10. network and replication protocol test summary;
+11. explicit confirmation whether `azure_pg_admin` was temporarily granted.

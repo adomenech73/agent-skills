@@ -2,7 +2,7 @@
   "version": "2.4.6",
   "organization": "Community",
   "date": "December 2026",
-  "abstract": "Operational guidance for installing, configuring, validating, and troubleshooting pglogical replication on Azure Database for PostgreSQL Flexible Server, including the observed Azure replication-origin privilege failure.",
+  "abstract": "Operational guidance for installing, configuring, validating, and troubleshooting pglogical replication on Azure Database for PostgreSQL Flexible Server, including reversible server-log tracing and the observed Azure replication-origin privilege failure.",
   "references": [
     "https://learn.microsoft.com/azure/postgresql/extensions/concepts-extensions-considerations",
     "https://learn.microsoft.com/azure/postgresql/extensions/how-to-allow-extensions",

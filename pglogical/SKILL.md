@@ -6,7 +6,7 @@ compatibility: Azure Database for PostgreSQL Flexible Server; PostgreSQL 15 with
 metadata:
   author: Community
   version: "2.4.6"
-  release_date: "2026-12-17"
+  release_date: "2026-12-18"
 ---
 
 # pglogical on Azure PostgreSQL Flexible Server
@@ -71,6 +71,7 @@ Copy-ready assets:
 
 - [assets/preflight.sql](assets/preflight.sql)
 - [assets/diagnostics.sql](assets/diagnostics.sql)
+- [assets/azure-log-trace.md](assets/azure-log-trace.md)
 - [assets/deployment-checklist.md](assets/deployment-checklist.md)
 
 ## Safe Deployment Sequence
@@ -106,7 +107,10 @@ WHERE application_name ILIKE '%pglogical%'
    OR backend_type ILIKE '%worker%';
 ```
 
-Then correlate subscriber timestamps with PostgreSQL server logs. Useful Azure commands:
+Then correlate subscriber timestamps with PostgreSQL server logs. Use the
+[Azure log tracing runbook](assets/azure-log-trace.md) to capture the baseline,
+temporarily enable log download, find the first pglogical failure, and restore the
+original settings. Useful commands are:
 
 ```bash
 az postgres flexible-server server-logs list \
@@ -119,6 +123,11 @@ az postgres flexible-server server-logs download \
   --server-name "$SERVER" \
   --name "$LOG_FILE"
 ```
+
+Search the downloaded files for the subscription name, pglogical worker
+messages, PostgreSQL errors, and permission failures. The original server-log
+evidence must remain local; share only the minimal redacted lines and
+surrounding context.
 
 ## Azure Replication-Origin Privilege Failure
 

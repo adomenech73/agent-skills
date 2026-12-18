@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18
+
+### Changed
+
+- Expanded the pglogical skill with a generic, reversible Azure Flexible Server log-tracing workflow for permission and worker failures.
+
 ## 2026-12-17
 
 ### Added

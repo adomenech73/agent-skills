@@ -47,6 +47,8 @@
 - [ ] Conflicting subscriber writes are blocked or operationally controlled.
 - [ ] Replication lag, WAL, storage, worker, and CPU signals are monitored.
 - [ ] Subscriber logs checked for nonrecoverable initialization errors.
+- [ ] Original diagnostic-log parameter values captured before temporary logging.
+- [ ] Exact log filename, incident time window, grep results, and redacted context retained.
 - [ ] `pg_replication_origin_session_setup` privilege checked if initialization fails.
 - [ ] Any `azure_pg_admin` membership has explicit approval, owner, expiry, and revocation plan.
 - [ ] Logs and support artifacts are sanitized before sharing.
