@@ -1,6 +1,6 @@
 # RustFS Security
 
-Sources: https://docs.rustfs.com/en/operations/credentials; https://docs.rustfs.com/en/operations/status-check; https://github.com/rustfs/rustfs/blob/main/SECURITY.md; https://github.com/rustfs/rustfs/blob/main/README.md
+Sources: https://docs.rustfs.com/en/operations/credentials; https://docs.rustfs.com/en/operations/status-check; https://github.com/rustfs/rustfs/blob/1.0.6/SECURITY.md; https://github.com/rustfs/rustfs/blob/1.0.6/README.md
 
 ## Root Credentials
 
@@ -11,7 +11,10 @@ RUSTFS_ACCESS_KEY
 RUSTFS_SECRET_KEY
 ```
 
-The server can fall back to `rustfsadmin` / `rustfsadmin` if no values are configured, but the values are public and must not cross a network trust boundary. Use non-default values even locally if ports can be reached beyond loopback.
+The server has a documented insecure-default fallback when no explicit values
+are configured. Do not test, publish, or reproduce that credential pair. Use
+unique values even locally if ports can be reached beyond loopback, and treat
+acceptance of known defaults as an incident.
 
 Access keys should be URL/SigV4-safe and must not contain `/`; uppercase letters and digits are recommended. Generate a separate high-entropy secret key.
 
@@ -20,12 +23,20 @@ Access keys should be URL/SigV4-safe and must not contain `/`; uppercase letters
 Create a Secret before Helm:
 
 ```sh
+secret_file="$(mktemp)"
+chmod 600 "$secret_file"
+trap 'rm -f "$secret_file"' EXIT
+printf 'RUSTFS_ACCESS_KEY=%s\nRUSTFS_SECRET_KEY=%s\n' \
+  "$RUSTFS_ACCESS_KEY" "$RUSTFS_SECRET_KEY" > "$secret_file"
+
 kubectl -n rustfs create secret generic rustfs-credentials \
-  --from-literal=RUSTFS_ACCESS_KEY="$RUSTFS_ACCESS_KEY" \
-  --from-literal=RUSTFS_SECRET_KEY="$RUSTFS_SECRET_KEY"
+  --from-env-file="$secret_file"
 ```
 
-Avoid `--set` secrets in Helm because process lists, CI logs, release storage, and shell history may capture them. Use Kubernetes Secret delivery or a secret-management controller.
+Avoid `--from-literal` and Helm `--set` for secret values because the expanded
+values enter the child process argument list. Use a protected temporary
+environment file, file mount, or a secret-management controller, and delete the
+temporary file immediately after creation.
 
 File-based injection supports `RUSTFS_ACCESS_KEY_FILE` and `RUSTFS_SECRET_KEY_FILE`, but setting direct and file variants together is an error.
 

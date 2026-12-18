@@ -10,24 +10,24 @@ Skill source baseline: 2026-11-21. Upstream release baseline: v0.16.3, published
 
 ## Core Documentation
 
-- [Getting started](https://github.com/xataio/pgroll/blob/main/docs/getting-started.md)
-- [Why use pgroll](https://github.com/xataio/pgroll/blob/main/docs/why-use-pgroll.md)
-- [Installation](https://github.com/xataio/pgroll/blob/main/docs/install-pgroll.md)
-- [Concepts](https://github.com/xataio/pgroll/blob/main/docs/concepts.md)
-- [Tutorial](https://github.com/xataio/pgroll/blob/main/docs/tutorial.md)
+- [Getting started](https://github.com/xataio/pgroll/blob/v0.16.3/docs/getting-started.md)
+- [Why use pgroll](https://github.com/xataio/pgroll/blob/v0.16.3/docs/why-use-pgroll.md)
+- [Installation](https://github.com/xataio/pgroll/blob/v0.16.3/docs/install-pgroll.md)
+- [Concepts](https://github.com/xataio/pgroll/blob/v0.16.3/docs/concepts.md)
+- [Tutorial](https://github.com/xataio/pgroll/blob/v0.16.3/docs/tutorial.md)
 
 ## Guides
 
-- [Client applications](https://github.com/xataio/pgroll/blob/main/docs/guides/clientapps.mdx)
-- [ORM integration](https://github.com/xataio/pgroll/blob/main/docs/guides/orms.mdx)
-- [Up and down transformations](https://github.com/xataio/pgroll/blob/main/docs/guides/updown.mdx)
+- [Client applications](https://github.com/xataio/pgroll/blob/v0.16.3/docs/guides/clientapps.mdx)
+- [ORM integration](https://github.com/xataio/pgroll/blob/v0.16.3/docs/guides/orms.mdx)
+- [Up and down transformations](https://github.com/xataio/pgroll/blob/v0.16.3/docs/guides/updown.mdx)
 
 ## CLI
 
 The complete CLI section was ingested: root reference plus init, start, complete, rollback, validate, create, status, migrate, latest, latest-schema, latest-migration, latest-url, pull, convert, baseline, and update.
 
-- [CLI reference](https://github.com/xataio/pgroll/tree/main/docs/cli)
-- [Generated CLI definition](https://github.com/xataio/pgroll/blob/main/cli-definition.json)
+- [CLI reference](https://github.com/xataio/pgroll/tree/v0.16.3/docs/cli)
+- [Generated CLI definition](https://github.com/xataio/pgroll/blob/v0.16.3/cli-definition.json)
 
 ## Operations
 
@@ -42,9 +42,9 @@ All 24 operation pages were ingested:
 - raw SQL;
 - deprecated replica identity and drop constraint.
 
-- [Operations source](https://github.com/xataio/pgroll/tree/main/docs/operations)
-- [Migration JSON Schema](https://github.com/xataio/pgroll/blob/main/schema.json)
-- [Migration examples](https://github.com/xataio/pgroll/tree/main/examples)
+- [Operations source](https://github.com/xataio/pgroll/tree/v0.16.3/docs/operations)
+- [Migration JSON Schema](https://github.com/xataio/pgroll/blob/v0.16.3/schema.json)
+- [Migration examples](https://github.com/xataio/pgroll/tree/v0.16.3/examples)
 
 ## Version-Sensitive Notes
 

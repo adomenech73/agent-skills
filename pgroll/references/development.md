@@ -1,6 +1,6 @@
 # pgroll Development and Benchmarks
 
-Sources: https://github.com/xataio/pgroll; https://github.com/xataio/pgroll/blob/main/README.md; https://github.com/xataio/pgroll/blob/main/Makefile
+Sources: https://github.com/xataio/pgroll; https://github.com/xataio/pgroll/blob/v0.16.3/README.md; https://github.com/xataio/pgroll/blob/v0.16.3/Makefile
 
 ## Project Structure
 

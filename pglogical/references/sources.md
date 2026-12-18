@@ -4,27 +4,12 @@ Skill baseline: `2026-12-17`
 Observed platform: Azure Database for PostgreSQL Flexible Server 15
 Observed pglogical extension version: `2.4.6`
 
-## User-Supplied Conversation Sources
+## Incident Evidence
 
-- `Download conversation history (.md).md`
-- `previous Markdown file.md`
-- Requested Microsoft Copilot shared-conversation URL.
-
-Both local Markdown exports contained the same detailed reconstruction. They covered:
-
-- Azure extension allowlisting and preloading;
-- pglogical provider/subscriber configuration;
-- replication roles and privileges;
-- schema-only bootstrap and required application extensions;
-- slot, subscription, synchronization, process, and log diagnostics;
-- an initialization failure caused by denial of
-  `pg_replication_origin_session_setup`;
-- Azure-owned function ACL evidence;
-- the temporary `azure_pg_admin` membership workaround;
-- the requirement to seek a supported least-privilege solution;
-- credential and diagnostic-log redaction.
-
-The authenticated Chrome conversation was also inspected on 2026-12-17. It confirmed:
+The skill preserves reviewed operational observations from a PostgreSQL 15
+and pglogical 2.4.6 Azure Flexible Server investigation. The maintained skill
+intentionally excludes private conversation exports, signed URLs, credentials,
+and project identifiers. The observations recorded here are:
 
 - the PostgreSQL 15 / pglogical 2.4.6 pairing;
 - the exact failing SQL call into
@@ -33,11 +18,12 @@ The authenticated Chrome conversation was also inspected on 2026-12-17. It confi
 - a warning instead of an effective direct `GRANT`;
 - an investigated but unvalidated `pglogical.subscription_owner` path;
 - an investigated but unimplemented administrator subscriber-local DSN;
-- the decision to disable/drop/recreate the nonrecoverable subscription;
+- the need to plan disable/drop/recreate for a nonrecoverable subscription;
 - the successful status transition `initializing` to `replicating`;
-- that the grant was intentionally considered a spike workaround, not a durable least-privilege design.
+- that broad administrator-role membership is not a durable least-privilege design.
 
-The browser conversation and the two local exports corroborated each other. The local files describe themselves as reconstructions, so this skill does not present them as a byte-for-byte transcript. The authenticated page's visible rendered messages were used to refine the operational details, not to import credentials or project-specific identifiers into reusable assets.
+These are bounded incident observations, not evidence that the Azure-managed
+permission model is identical across regions or future service releases.
 
 ## Official Azure References
 

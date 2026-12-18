@@ -30,20 +30,11 @@ The provider and subscriber replication-related roles are distinct even if names
 
 ## Azure Administrator Membership
 
-`azure_pg_admin` is a broad Azure PostgreSQL administrative role. Giving it to a replication login expands its ability far beyond the one catalog function needed by pglogical.
-
-The local incident showed that this membership allowed a stalled subscription to become `replicating`, but it did not establish that Azure supports the pattern or that it is safe for production.
+`azure_pg_admin` is a broad Azure PostgreSQL administrative role. Never grant
+it to a pglogical replication login. If a historical incident granted it outside
+this runbook, plan and confirm its removal separately.
 
 The alternative of storing `postgres` credentials for a subscriber-local node would also have a high blast radius. Keeping a single restricted provider credential was the operational preference in the conversation, but it led to the Azure-owned function failure. Neither alternative should be accepted without a support-backed execution model.
-
-Classify such a grant as:
-
-- an explicitly approved experiment or temporary workaround;
-- time-bounded;
-- monitored;
-- documented in the incident;
-- removable;
-- not evidence of a least-privilege design.
 
 Escalate to Microsoft for a supported granular mechanism when Azure-owned objects prevent the required replication function grant.
 

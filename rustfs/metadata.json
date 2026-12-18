@@ -1,7 +1,7 @@
 {
   "version": "1.0.6",
   "organization": "Community",
-  "date": "November 2026",
+  "date": "December 2026",
   "abstract": "Operational guidance for RustFS, with a safe standalone deployment workflow for local Kind clusters and separate production topology guidance.",
   "references": [
     "https://rustfs.com/",

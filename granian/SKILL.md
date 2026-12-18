@@ -6,12 +6,22 @@ compatibility: Requires Python 3.10 or newer and Granian 2.8.x. Some event loops
 metadata:
   author: Community
   version: "2.8.9"
-  release_date: "2026-11-21"
+  release_date: "2026-12-18"
 ---
 
 # Granian
 
 Granian is a production-stable Rust HTTP server for Python applications. It uses Hyper/Tokio for HTTP and WebSocket I/O and PyO3 to connect the Rust runtime with Python ASGI/3, RSGI, or WSGI applications.
+
+## Agent Execution Policy
+
+Default to configuration review and foreground, loopback-only test guidance.
+Launching a persistent server, installing packages, binding non-loopback ports,
+changing TLS material, adding a process supervisor, or modifying host networking
+is an operator action. Before execution, require the exact application target,
+environment, address, port, working directory, and lifecycle owner to be
+confirmed. Never bind to all interfaces or change a host sysctl without a
+separate explicit approval and a documented network boundary.
 
 ## Start Here
 
@@ -62,7 +72,7 @@ Use [assets/granian.production.env](assets/granian.production.env) as an environ
 ```sh
 granian \
   --interface asgi \
-  --host 0.0.0.0 \
+  --host 127.0.0.1 \
   --port 8000 \
   --workers 1 \
   package.main:app
@@ -75,7 +85,7 @@ Use `asginl` only when intentionally omitting ASGI lifespan handling. Normal ASG
 ```sh
 granian \
   --interface wsgi \
-  --host 0.0.0.0 \
+  --host 127.0.0.1 \
   --port 8000 \
   --backpressure 32 \
   package.wsgi:application
@@ -86,7 +96,7 @@ WSGI has no native HTTP/2 or WebSocket application interface. Tune `--blocking-t
 ### Development Reload
 
 ```sh
-python -m pip install 'granian[reload]'
+python -m pip install 'granian[reload]==2.8.9'
 granian --interface asgi --reload --reload-paths . package.main:app
 ```
 

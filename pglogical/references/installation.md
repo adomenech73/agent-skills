@@ -1,5 +1,11 @@
 # Azure Installation and Server Preparation
 
+All commands in this document that change Azure or PostgreSQL state are
+operator-confirmed runbook steps. Do not execute them from the skill
+automatically. Confirm the exact Azure subscription, resource group, server,
+database, maintenance window, backup state, and original parameter values
+before any change. Capture a restore plan for every static setting.
+
 ## 1. Establish the Baseline
 
 Run for the provider and subscriber separately:
@@ -33,6 +39,9 @@ Do not assume the same values are present on both servers.
 
 Merge `pglogical` into the existing allowlist:
 
+Require explicit approval for this server-parameter mutation and preview the
+old and proposed complete value first.
+
 ```bash
 az postgres flexible-server parameter set \
   --resource-group "$RESOURCE_GROUP" \
@@ -46,6 +55,9 @@ Avoid duplicates and avoid replacing a comma-separated list with only `pglogical
 ## 3. Load the Shared Library
 
 Merge `pglogical` into `shared_preload_libraries`:
+
+This is a static server setting and can affect unrelated extensions. Require a
+reviewed before/after value and an approved restart window.
 
 ```bash
 az postgres flexible-server parameter set \
@@ -69,7 +81,9 @@ Those values are evidence, not universal sizing. Reserve enough workers for the 
 
 ## 4. Restart and Verify
 
-`shared_preload_libraries` requires a server restart. Use the Azure restart operation and then check:
+`shared_preload_libraries` requires a server restart. A restart is an
+operator-only change and must not be attempted during unapproved availability
+windows:
 
 ```bash
 az postgres flexible-server restart \

@@ -1,5 +1,11 @@
 # Kind Platform and Runtime Guide
 
+This reference is informational. It does not authorize the agent to change a
+host. Commands that alter Windows features, WSL, user services, daemon
+configuration, kernel modules, sysctls, firewall policy, security policy, or
+container-runtime state require the host owner’s explicit confirmation for the
+exact host and value.
+
 Sources: https://kind.sigs.k8s.io/docs/user/rootless/; https://kind.sigs.k8s.io/docs/user/using-wsl2/; https://kind.sigs.k8s.io/docs/user/known-issues/
 
 ## Provider Support

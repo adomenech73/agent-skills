@@ -6,12 +6,24 @@ compatibility: Requires kind v0.33.0 or a compatible release, kubectl for cluste
 metadata:
   author: Community
   version: "0.33.0"
-  release_date: "2026-11-21"
+  release_date: "2026-12-18"
 ---
 
 # kind
 
 kind runs disposable, conformant Kubernetes clusters whose nodes are containers. Use it for Kubernetes testing, local development, and CI—not as a production hosting platform. Each extra node tests topology and scheduling but consumes the same host resources and does not add VM-level isolation.
+
+## Agent Execution Policy
+
+Default to read-only inspection and command planning. Creating or deleting a
+cluster, applying workloads, loading images, changing kubeconfig, starting a
+provider process, opening host ports, and changing runtime or host settings are
+operator actions. Before a mutation, require the exact cluster name, runtime,
+kubeconfig/context, port, and host to be shown and confirmed by the user. Obtain
+separate confirmation for deletion, runtime pruning, firewall policy, daemon
+configuration, kernel modules/sysctls, WSL/Windows features, or security-policy
+changes. The examples in this skill must not be executed against an ambiguous or
+shared host.
 
 ## Start Here
 

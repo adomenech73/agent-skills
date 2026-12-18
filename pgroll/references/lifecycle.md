@@ -1,6 +1,10 @@
 # pgroll Migration Lifecycle
 
-Sources: https://pgroll.com/docs/latest/getting-started; https://github.com/xataio/pgroll/blob/main/docs/concepts.md; https://github.com/xataio/pgroll/blob/main/docs/tutorial.md
+All state-changing pgroll commands in this file are operator-only. The agent
+must inspect and prepare a plan by default, never execute a database mutation
+without a confirmed target, migration review, and recovery evidence.
+
+Sources: https://pgroll.com/docs/latest/getting-started; https://github.com/xataio/pgroll/blob/v0.16.3/docs/concepts.md; https://github.com/xataio/pgroll/blob/v0.16.3/docs/tutorial.md
 
 ## Expand/Contract Lifecycle
 
@@ -26,20 +30,24 @@ PostgreSQL 14 cannot create pgroll's versioned views with `security_invoker = tr
 
 ## Installation
 
-```sh
-brew tap xataio/pgroll
-brew install pgroll
+Install the reviewed source release:
 
-# or
-go install github.com/xataio/pgroll@latest
+```sh
+go install github.com/xataio/pgroll@v0.16.3
 ```
 
-Release binaries are available for Linux, macOS, and Windows. Source builds require Go 1.24+ in the inspected main branch. Prefer release binaries or a pinned source version over `latest` in production.
+Release binaries are available for Linux, macOS, and Windows. Verify their
+release signature or checksum before use. Source builds require Go 1.24+ in the
+inspected main branch. Prefer a digest-verified release binary or the pinned
+source version above.
 
 ## Initialize
 
 ```sh
-export PGROLL_PG_URL='postgres://user:password@host:5432/database?sslmode=require'
+# Supply PGROLL_PG_URL through the approved secret manager or runtime environment.
+# Do not place a credential-bearing URI in this file, shell history, or logs.
+test -n "$PGROLL_PG_URL"
+# Operator-only after target and recovery evidence are confirmed:
 pgroll init
 pgroll status
 ```
@@ -49,7 +57,8 @@ Use `--pgroll-schema` or `PGROLL_STATE_SCHEMA` to choose internal state storage.
 ## Adopt an Existing Schema
 
 ```sh
-pgroll baseline 000_existing_schema ./migrations --yes
+# Operator-only; review the destination and require an interactive confirmation:
+pgroll baseline 000_existing_schema ./migrations
 ```
 
 Baseline:
@@ -68,7 +77,8 @@ For an empty/new schema, a create-only initial migration has no old client contr
 
 ```sh
 pgroll validate migrations/001_create_users.yaml
-pgroll start migrations/001_create_users.yaml --complete
+# Start only; completion is always a separate operator-confirmed action.
+pgroll start migrations/001_create_users.yaml
 ```
 
 For all later breaking migrations, separate start and complete:
@@ -78,7 +88,8 @@ pgroll start migrations/002_change_users.yaml
 pgroll status
 pgroll latest schema
 # Deploy and verify the new application.
-pgroll complete
+# Irreversible. Stop and require a fresh explicit confirmation before this:
+# pgroll complete
 ```
 
 ## Start Readiness
@@ -126,6 +137,7 @@ Completion is irreversible through pgroll. It removes the old compatibility vers
 ```sh
 pgroll status
 # Confirm "In progress"; drain new clients.
+# Operator-only after confirming status is active and new clients are drained:
 pgroll rollback
 ```
 

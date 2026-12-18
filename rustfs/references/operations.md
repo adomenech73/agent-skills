@@ -30,7 +30,8 @@ Liveness says the process is up. Readiness checks storage, IAM, peer/lock quorum
      --dry-run --debug
    ```
 
-6. Upgrade and wait:
+6. Present the exact rendered diff and obtain approval. Upgrade and wait only
+   under that operator-confirmed plan:
 
    ```sh
    helm upgrade rustfs rustfs/rustfs \
@@ -57,6 +58,12 @@ Before uninstall:
 - never run namespace/PVC deletion as an automatic rollback.
 
 ## Scaling
+
+Pool additions, rebalance, decommission, and removal change the object-storage
+service and can redistribute or expose data to loss if interrupted. Each phase
+requires a separate operator confirmation after capacity, backup, and quorum
+evidence has been reviewed. Do not execute the `rc admin` examples
+automatically.
 
 Scale capacity by adding a compatible pool:
 

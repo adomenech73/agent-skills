@@ -3,7 +3,13 @@
 # Data lives in emptyDir and is lost when the Pod is replaced.
 image:
   rustfs:
-    tag: "1.0.6"
+    repository: "rustfs/rustfs@sha256"
+    tag: "ee717072290bec9b11abfc0365f8310b00df1cd9b3639943edae47bdef05044a"
+    pullPolicy: IfNotPresent
+  initImage:
+    repository: "busybox@sha256"
+    tag: "73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662"
+    pullPolicy: IfNotPresent
 
 replicaCount: 1
 mode:

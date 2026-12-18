@@ -1,6 +1,6 @@
 # Granian Operations
 
-Sources: https://github.com/emmett-framework/granian/blob/master/README.md; https://github.com/emmett-framework/granian/blob/master/granian/utils/proxies.py; https://deepwiki.com/emmett-framework/granian/3-cli-and-configuration
+Sources: https://github.com/emmett-framework/granian/blob/v2.8.9/README.md; https://github.com/emmett-framework/granian/blob/v2.8.9/granian/utils/proxies.py; https://deepwiki.com/emmett-framework/granian/3-cli-and-configuration
 
 ## TLS and mTLS
 

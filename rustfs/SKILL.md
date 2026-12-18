@@ -6,16 +6,31 @@ compatibility: Requires RustFS 1.0.6 or a compatible release, a working Kind/Kub
 metadata:
   author: Community
   version: "1.0.6"
-  release_date: "2026-11-22"
+  release_date: "2026-12-18"
 ---
 
 # RustFS
 
 RustFS is an Apache-2.0-licensed, S3-compatible distributed object-storage system. In a local Kind cluster, use a single-node single-drive (SNSD) deployment for application development and integration testing. It has no data redundancy and must remain non-production unless backups and explicit storage durability are supplied.
 
+## Agent Execution Policy
+
+Treat every `kind`, `kubectl`, Helm, `rc`, and S3 write command as an
+operator action, not an instruction the agent may run automatically. Default to
+inspection and plan generation. Before proposing execution of any state change,
+identify the exact kubeconfig context, cluster, namespace, release, endpoint,
+bucket, and storage class, then require the user to confirm that target. Use
+render/dry-run output where available and obtain separate confirmation for
+installation, upgrades, Secret changes, pool changes, rebalance, decommission,
+uninstall, namespace deletion, PVC deletion, or object deletion. Never infer
+authorization from ownership of the repository or credentials.
+
 ## Kind Quick Start
 
 The recommended local path uses the official Helm chart in standalone mode, an existing Kubernetes Secret, and an ephemeral `emptyDir` at `/data`.
+
+This is an operator runbook. Do not execute the state-changing steps until the
+target Kind context and disposable-data boundary have been confirmed.
 
 1. Verify the cluster and chart repository:
 
@@ -23,9 +38,10 @@ The recommended local path uses the official Helm chart in standalone mode, an e
    kind get clusters
    kubectl version
    helm version
-   helm repo add rustfs https://charts.rustfs.com
-   helm repo update
-   helm search repo rustfs/rustfs --versions
+   # Use a reviewed, checksum-verified local chart archive.
+   test "$(sha256sum ./rustfs-1.0.6.tgz | cut -d' ' -f1)" = \
+     "6b8658b00e6520c2c483ec127efb4d3011e57666dd78080e6f37cc3c9048e730"
+   helm show chart ./rustfs-1.0.6.tgz
    ```
 
 2. Create credentials outside Helm values:
@@ -34,10 +50,15 @@ The recommended local path uses the official Helm chart in standalone mode, an e
    export RUSTFS_ACCESS_KEY="$(openssl rand -hex 12 | tr '[:lower:]' '[:upper:]')"
    export RUSTFS_SECRET_KEY="$(openssl rand -hex 32)"
 
+   secret_file="$(mktemp)"
+   chmod 600 "$secret_file"
+   trap 'rm -f "$secret_file"' EXIT
+   printf 'RUSTFS_ACCESS_KEY=%s\nRUSTFS_SECRET_KEY=%s\n' \
+     "$RUSTFS_ACCESS_KEY" "$RUSTFS_SECRET_KEY" > "$secret_file"
+
    kubectl create namespace rustfs
    kubectl -n rustfs create secret generic rustfs-credentials \
-     --from-literal=RUSTFS_ACCESS_KEY="$RUSTFS_ACCESS_KEY" \
-     --from-literal=RUSTFS_SECRET_KEY="$RUSTFS_SECRET_KEY"
+     --from-env-file="$secret_file"
    ```
 
    The access key must not contain `/`. The values are examples; use unique local credentials and never commit them.
@@ -45,7 +66,7 @@ The recommended local path uses the official Helm chart in standalone mode, an e
 3. Install the bundled Kind values:
 
    ```sh
-   helm upgrade --install rustfs rustfs/rustfs \
+   helm upgrade --install rustfs ./rustfs-1.0.6.tgz \
      --version 1.0.6 \
      --namespace rustfs \
      -f assets/kind-values.yaml \
@@ -115,7 +136,7 @@ Assets:
 
 - [kind-values.yaml](assets/kind-values.yaml): disposable SNSD Helm values
 - [kind-cluster.yaml](assets/kind-cluster.yaml): minimal Kind cluster config
-- [verify-rustfs.sh](scripts/verify-rustfs.sh): local health and S3 smoke test
+- [verify-rustfs.sh](scripts/verify-rustfs.sh): confirmed loopback-only health and isolated S3 smoke test
 - [kind-storage-checklist.md](assets/kind-storage-checklist.md): durability decision checklist
 
 ## Decision Rules

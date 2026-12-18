@@ -1,8 +1,15 @@
 # pgroll Operation Reference
 
-Sources: https://pgroll.com/docs/latest/operations; https://github.com/xataio/pgroll/tree/main/docs/operations; https://github.com/xataio/pgroll/blob/main/schema.json
+Sources: https://pgroll.com/docs/latest/operations; https://github.com/xataio/pgroll/tree/v0.16.3/docs/operations; https://github.com/xataio/pgroll/blob/v0.16.3/schema.json
 
 All examples below are entries within a migration's `operations` list. YAML and JSON map to the same schema.
+
+Operation files describe database changes but do not authorize execution.
+Before applying one, compare it with an approved schema change, review its
+`up`/`down`, validate it against a target-like database, and confirm the exact
+server/database/schema. Drops, raw SQL, replica-identity changes, and
+`onComplete` operations require separate explicit approval because completion
+is irreversible through pgroll.
 
 ```yaml
 version_schema: optional_custom_version

@@ -1,6 +1,6 @@
 # Granian Development and Architecture
 
-Sources: https://github.com/emmett-framework/granian; https://github.com/emmett-framework/granian/blob/master/CONTRIBUTING.md; https://deepwiki.com/emmett-framework/granian/2-architecture; https://deepwiki.com/emmett-framework/granian/6-building-and-deployment; https://deepwiki.com/emmett-framework/granian/8-testing
+Sources: https://github.com/emmett-framework/granian; https://github.com/emmett-framework/granian/blob/v2.8.9/CONTRIBUTING.md; https://deepwiki.com/emmett-framework/granian/2-architecture; https://deepwiki.com/emmett-framework/granian/6-building-and-deployment; https://deepwiki.com/emmett-framework/granian/8-testing
 
 ## Architecture
 

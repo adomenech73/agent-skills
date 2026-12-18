@@ -1,6 +1,6 @@
 # Granian Protocols and Interfaces
 
-Sources: https://github.com/emmett-framework/granian/blob/master/docs/spec/RSGI.md; https://github.com/emmett-framework/granian; https://deepwiki.com/emmett-framework/granian/4-protocols-and-interfaces
+Sources: https://github.com/emmett-framework/granian/blob/v2.8.9/docs/spec/RSGI.md; https://github.com/emmett-framework/granian; https://deepwiki.com/emmett-framework/granian/4-protocols-and-interfaces
 
 ## Capability Matrix
 

@@ -22,14 +22,14 @@ PyPI metadata was read through its JSON project endpoint when the rendered proje
 
 ## GitHub First-Party Pages
 
-- [README](https://github.com/emmett-framework/granian/blob/master/README.md)
-- [RSGI specification 1.6](https://github.com/emmett-framework/granian/blob/master/docs/spec/RSGI.md)
-- [Contributing guide](https://github.com/emmett-framework/granian/blob/master/CONTRIBUTING.md)
-- [Package metadata](https://github.com/emmett-framework/granian/blob/master/pyproject.toml)
-- [CLI implementation](https://github.com/emmett-framework/granian/blob/master/granian/cli.py)
-- [Server lifecycle implementation](https://github.com/emmett-framework/granian/blob/master/granian/server/common.py)
-- [Embeddable server](https://github.com/emmett-framework/granian/blob/master/granian/server/embed.py)
-- [Proxy-header wrappers](https://github.com/emmett-framework/granian/blob/master/granian/utils/proxies.py)
+- [README](https://github.com/emmett-framework/granian/blob/v2.8.9/README.md)
+- [RSGI specification 1.6](https://github.com/emmett-framework/granian/blob/v2.8.9/docs/spec/RSGI.md)
+- [Contributing guide](https://github.com/emmett-framework/granian/blob/v2.8.9/CONTRIBUTING.md)
+- [Package metadata](https://github.com/emmett-framework/granian/blob/v2.8.9/pyproject.toml)
+- [CLI implementation](https://github.com/emmett-framework/granian/blob/v2.8.9/granian/cli.py)
+- [Server lifecycle implementation](https://github.com/emmett-framework/granian/blob/v2.8.9/granian/server/common.py)
+- [Embeddable server](https://github.com/emmett-framework/granian/blob/v2.8.9/granian/server/embed.py)
+- [Proxy-header wrappers](https://github.com/emmett-framework/granian/blob/v2.8.9/granian/utils/proxies.py)
 
 ## DeepWiki Chapters
 

@@ -6,12 +6,24 @@ compatibility: Requires PostgreSQL 14 or newer and a pgroll v0.16.x CLI. Postgre
 metadata:
   author: Community
   version: "0.16.3"
-  release_date: "2026-11-21"
+  release_date: "2026-12-18"
 ---
 
 # pgroll
 
 pgroll applies PostgreSQL schema changes as two-phase expand/contract migrations. It can keep old and new schema versions usable simultaneously by exposing versioned views and synchronizing affected data, enabling application rollout before contract and instant rollback while the migration is active.
+
+## Agent Execution Policy
+
+Default to read-only planning, migration review, and `validate`/`status`
+inspection. Every command that changes pgroll state or the database is an
+operator action and must not run automatically. Before `init`, `baseline`,
+`start`, `migrate`, `complete`, `rollback`, or raw SQL, require a confirmed
+server, database, schema, pgroll state schema, application environment, reviewed
+migration hash, and recovery/backup evidence. `complete` permanently drops
+compatibility state and cannot be undone through pgroll; it always requires a
+fresh, explicit confirmation after old-client drain evidence. Never run
+`--yes`, `--complete`, or `--skip-validation` on the user's behalf.
 
 ## Start Here
 
@@ -28,12 +40,14 @@ pgroll applies PostgreSQL schema changes as two-phase expand/contract migrations
 
    ```sh
    export PGROLL_PG_URL='postgres://...'
+   # Operator-only after target and recovery evidence are confirmed:
    pgroll init
    ```
 
    For an existing populated schema, establish a baseline before applying migrations:
 
    ```sh
+   # Operator-only after reviewing the baseline destination and history:
    pgroll baseline 000_existing_schema ./migrations
    ```
 
@@ -48,12 +62,14 @@ pgroll applies PostgreSQL schema changes as two-phase expand/contract migrations
      --backfill-batch-delay 100ms
    pgroll latest schema
    # Deploy the new app using that version schema's search_path.
+   # Operator-only irreversible action; requires fresh explicit confirmation:
    pgroll complete
    ```
 
 5. If the migration is still active and the new rollout fails, rollback before completing:
 
    ```sh
+   # Operator-only while the migration is confirmed active:
    pgroll rollback
    ```
 

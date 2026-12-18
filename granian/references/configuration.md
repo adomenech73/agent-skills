@@ -1,6 +1,6 @@
 # Granian Configuration
 
-Sources: https://github.com/emmett-framework/granian/blob/master/README.md; https://github.com/emmett-framework/granian/blob/master/granian/cli.py; https://deepwiki.com/emmett-framework/granian/3-cli-and-configuration
+Sources: https://github.com/emmett-framework/granian/blob/v2.8.9/README.md; https://github.com/emmett-framework/granian/blob/v2.8.9/granian/cli.py; https://deepwiki.com/emmett-framework/granian/3-cli-and-configuration
 
 ## Contents
 
@@ -36,7 +36,7 @@ Durations accept seconds or compound units: `30s`, `5m`, `2h`, `1d`, or `1h30m`.
 ## Optional Dependencies
 
 ```sh
-python -m pip install 'granian[dotenv,pname,reload,uvloop]'
+python -m pip install 'granian[dotenv,pname,reload,uvloop]==2.8.9'
 ```
 
 | Extra | Capability |

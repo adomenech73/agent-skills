@@ -4,13 +4,33 @@
 from __future__ import annotations
 
 from datetime import datetime
+import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 IGNORED_DIRECTORIES = {".git", "scripts"}
+EXECUTION_POLICY_HEADING = "## Agent Execution Policy"
+FORBIDDEN_PATTERNS = {
+    "mutable latest installation": re.compile(r"@latest\b"),
+    "broad Azure administrator grant": re.compile(
+        r"\bGRANT\s+azure_pg_admin\s+TO\b", re.IGNORECASE
+    ),
+    "inline SQL password": re.compile(r"\bPASSWORD\s+['\"][^'\"]+['\"]", re.IGNORECASE),
+    "credential-bearing PostgreSQL URL": re.compile(
+        r"postgres(?:ql)?://[^:\s/]+:[^@\s]+@", re.IGNORECASE
+    ),
+    "secret value passed as a process argument": re.compile(
+        r"--from-literal=[A-Z0-9_]*(KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL)",
+        re.IGNORECASE,
+    ),
+    "mutable source link": re.compile(
+        r"github\.com/[^)\s]+/(?:blob|tree)/(?:main|master)\b", re.IGNORECASE
+    ),
+}
 
 
 def extract_frontmatter(text: str) -> str:
@@ -44,6 +64,8 @@ def validate(directory: Path) -> None:
         raise ValueError("description is invalid")
     if len(text.splitlines()) >= 500:
         raise ValueError("SKILL.md exceeds 500 lines")
+    if EXECUTION_POLICY_HEADING not in text:
+        raise ValueError("SKILL.md is missing the Agent Execution Policy")
 
     version = re.search(
         r"^metadata:\n(?:[ \t]+.*\n)*?[ \t]+version:\s*(.+)$",
@@ -63,6 +85,47 @@ def validate(directory: Path) -> None:
 
     if (directory / "README.md").exists():
         raise ValueError("skill folders must not contain README.md")
+    if (directory / "plan.md").exists():
+        raise ValueError("skill folders must not retain ingestion plan.md files")
+
+    for path in sorted(p for p in directory.rglob("*") if p.is_file()):
+        content = path.read_text(encoding="utf-8")
+        for label, pattern in FORBIDDEN_PATTERNS.items():
+            if pattern.search(content):
+                raise ValueError(f"{path.relative_to(directory)} contains {label}")
+
+        if path.suffix == ".json":
+            json.loads(content)
+        elif path.suffix == ".sh":
+            result = subprocess.run(
+                ["bash", "-n", str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if result.returncode:
+                raise ValueError(
+                    f"{path.relative_to(directory)} fails bash syntax validation: "
+                    f"{result.stderr.strip()}"
+                )
+        elif path.suffix == ".md":
+            if path.name == "troubleshooting.md" and "untrusted data" not in content:
+                raise ValueError(
+                    f"{path.relative_to(directory)} must define an untrusted-data "
+                    "boundary for diagnostic artifacts"
+                )
+            for target in re.findall(r"\]\(([^)]+)\)", content):
+                if (
+                    "://" in target
+                    or target.startswith("#")
+                    or target.startswith("mailto:")
+                ):
+                    continue
+                local_target = target.split("#", 1)[0]
+                if local_target and not (path.parent / local_target).resolve().exists():
+                    raise ValueError(
+                        f"{path.relative_to(directory)} has broken local link {target}"
+                    )
 
 
 def main() -> int:

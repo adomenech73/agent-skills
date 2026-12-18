@@ -1,7 +1,7 @@
 {
   "version": "0.16.3",
   "organization": "Community",
-  "date": "November 2026",
+  "date": "December 2026",
   "abstract": "Operational guidance for designing, validating, rolling out, completing, and rolling back zero-downtime PostgreSQL schema migrations with pgroll.",
   "references": [
     "https://github.com/xataio/pgroll",

@@ -64,6 +64,12 @@ The repository also includes a self-contained validator:
 python3 scripts/validate_all.py
 ```
 
+The validator recursively checks every bundled skill file for broken local links,
+mutable `@latest` installs, broad Azure administrative grants, credential-like
+connection strings/password clauses, retained ingestion plans, valid JSON, and
+shell syntax. Every `SKILL.md` must define an explicit read-only-by-default agent
+execution policy.
+
 ## Updating a Skill
 
 1. Pin and record the upstream version in `metadata.version` and `metadata.release_date`.

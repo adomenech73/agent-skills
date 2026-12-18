@@ -1,6 +1,6 @@
 # Granian Workers and Concurrency
 
-Sources: https://github.com/emmett-framework/granian/blob/master/README.md; https://deepwiki.com/emmett-framework/granian/5-runtime-and-concurrency; https://deepwiki.com/emmett-framework/granian/7-performance-and-benchmarks
+Sources: https://github.com/emmett-framework/granian/blob/v2.8.9/README.md; https://deepwiki.com/emmett-framework/granian/5-runtime-and-concurrency; https://deepwiki.com/emmett-framework/granian/7-performance-and-benchmarks
 
 ## Execution Layers
 

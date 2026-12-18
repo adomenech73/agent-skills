@@ -1,6 +1,6 @@
 # pgroll Application Rollout
 
-Sources: https://github.com/xataio/pgroll/blob/main/docs/guides/clientapps.mdx; https://github.com/xataio/pgroll/blob/main/docs/guides/orms.mdx; https://github.com/xataio/pgroll/blob/main/docs/cli/complete.mdx
+Sources: https://github.com/xataio/pgroll/blob/v0.16.3/docs/guides/clientapps.mdx; https://github.com/xataio/pgroll/blob/v0.16.3/docs/guides/orms.mdx; https://github.com/xataio/pgroll/blob/v0.16.3/docs/cli/complete.mdx
 
 ## Version Schema Selection
 

@@ -1,7 +1,7 @@
 {
   "version": "2.8.9",
   "organization": "Community",
-  "date": "November 2026",
+  "date": "December 2026",
   "abstract": "Operational guidance for deploying, configuring, tuning, securing, and contributing to Python applications served by Granian.",
   "references": [
     "https://github.com/emmett-framework/granian",

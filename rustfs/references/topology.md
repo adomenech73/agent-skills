@@ -1,6 +1,12 @@
 # RustFS Topology Selection
 
-Sources: https://docs.rustfs.com/en/installation; https://docs.rustfs.com/en/installation/cloud-native; https://github.com/rustfs/rustfs/blob/main/README.md
+Topology, pool addition, rebalance, decommission, Helm/Operator changes, and
+PVC removal are operator-only. Require a verified cluster/release/namespace,
+capacity and backup evidence, rendered configuration review, and separate
+confirmation for each disruptive phase. Do not execute `rc admin` examples
+automatically.
+
+Sources: https://docs.rustfs.com/en/installation; https://docs.rustfs.com/en/installation/cloud-native; https://github.com/rustfs/rustfs/blob/1.0.6/README.md
 
 ## Deployment Shapes
 

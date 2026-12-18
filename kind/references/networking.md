@@ -56,7 +56,9 @@ Cloud Provider KIND v0.9.0+ natively implements Ingress and Gateway API, so a se
 4. Inspect status and the assigned IP.
 
 ```sh
-go install sigs.k8s.io/cloud-provider-kind@latest
+# Install a reviewed release, not a moving latest reference.
+go install sigs.k8s.io/cloud-provider-kind@v0.12.0
+# Starting a host provider process is operator-confirmed.
 cloud-provider-kind
 
 kind create cluster --name lb
@@ -67,6 +69,10 @@ kubectl --context kind-lb get ingress <ingress>
 The provider creates separate load-balancer containers for the cluster. The assigned IP is not guaranteed to be directly routable from every host, especially inside Docker Desktop's Linux VM.
 
 Avoid binding `kubectl port-forward --address=0.0.0.0` unless the broader host/network exposure is intended.
+
+The provider process creates and controls host-level load-balancer containers
+and ports. Confirm the runtime, cluster name, network range, ports, and owner
+before starting it. Stop at a plan if that boundary is shared or ambiguous.
 
 ## CNI and Proxy Decisions
 

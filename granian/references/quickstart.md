@@ -11,7 +11,7 @@ Sources: https://github.com/emmett-framework/granian; https://pypi.org/project/g
 Install:
 
 ```sh
-python -m pip install granian
+python -m pip install 'granian==2.8.9'
 granian --version
 ```
 

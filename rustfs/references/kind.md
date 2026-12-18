@@ -1,6 +1,6 @@
 # RustFS on Kind
 
-Sources: https://docs.rustfs.com/en/installation/cloud-native; https://github.com/rustfs/rustfs/tree/main/helm; https://docs.rustfs.com/en/operations/status-check
+Sources: https://docs.rustfs.com/en/installation/cloud-native; https://github.com/rustfs/rustfs/tree/1.0.6/helm; https://docs.rustfs.com/en/operations/status-check
 
 ## Recommended Local Topology
 
@@ -17,17 +17,28 @@ This is SNSD and has no erasure-code redundancy. Keep the data classification an
 
 ## Install
 
+The following commands mutate a cluster and Kubernetes objects. They are for a
+human operator after the exact kubeconfig context, Kind cluster, namespace,
+release, Secret owner, and disposable-storage classification have been
+confirmed. Render and review the chart before installation.
+
 ```sh
 kind create cluster --config assets/kind-cluster.yaml
 
+secret_file="$(mktemp)"
+chmod 600 "$secret_file"
+trap 'rm -f "$secret_file"' EXIT
+printf 'RUSTFS_ACCESS_KEY=%s\nRUSTFS_SECRET_KEY=%s\n' \
+  "$RUSTFS_ACCESS_KEY" "$RUSTFS_SECRET_KEY" > "$secret_file"
+
 kubectl create namespace rustfs
 kubectl -n rustfs create secret generic rustfs-credentials \
-  --from-literal=RUSTFS_ACCESS_KEY="$RUSTFS_ACCESS_KEY" \
-  --from-literal=RUSTFS_SECRET_KEY="$RUSTFS_SECRET_KEY"
+  --from-env-file="$secret_file"
 
-helm repo add rustfs https://charts.rustfs.com
-helm repo update
-helm upgrade --install rustfs rustfs/rustfs \
+echo "6b8658b00e6520c2c483ec127efb4d3011e57666dd78080e6f37cc3c9048e730  rustfs-1.0.6.tgz" |
+  sha256sum --check -
+
+helm upgrade --install rustfs ./rustfs-1.0.6.tgz \
   --version 1.0.6 \
   --namespace rustfs \
   -f assets/kind-values.yaml \
@@ -104,9 +115,14 @@ Then verify real object operations, not only health:
 
 ## Cleanup
 
-```sh
-helm uninstall rustfs -n rustfs
-kubectl delete namespace rustfs
-```
+Cleanup is not part of an automated diagnosis. Prepare separate operator plans:
 
-For ephemeral data this is sufficient. With PVCs, `helm uninstall` can retain StatefulSet PVCs. Deleting a namespace or PVC is destructive and must be gated separately.
+1. Confirm the exact context, release, namespace, PVCs, object data, and
+   whether a backup is required.
+2. Uninstall the Helm release only after the user confirms that target.
+3. Inventory retained PVCs and Secrets.
+4. Delete a namespace or PVC only with a fresh, explicit confirmation of the
+   associated data-loss consequence.
+
+With PVCs, uninstall can retain storage. Namespace or PVC deletion can be
+irreversible and must never be used as an inferred rollback.

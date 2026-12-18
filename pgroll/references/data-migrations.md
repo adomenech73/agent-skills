@@ -1,6 +1,6 @@
 # pgroll Data Transformations and Backfills
 
-Sources: https://github.com/xataio/pgroll/blob/main/docs/guides/updown.mdx; https://github.com/xataio/pgroll/blob/main/docs/tutorial.md; https://pgroll.com/docs/latest/operations/alter_column/change_type
+Sources: https://github.com/xataio/pgroll/blob/v0.16.3/docs/guides/updown.mdx; https://github.com/xataio/pgroll/blob/v0.16.3/docs/tutorial.md; https://pgroll.com/docs/latest/operations/alter_column/change_type
 
 ## `up` and `down`
 
@@ -73,6 +73,7 @@ The exact physical names are implementation details. Do not let application code
 ## Backfill Control
 
 ```sh
+# Operator-only after validation, backup, and target confirmation:
 pgroll start migration.yaml \
   --backfill-batch-size 500 \
   --backfill-batch-delay 100ms

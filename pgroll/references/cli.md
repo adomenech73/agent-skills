@@ -1,6 +1,6 @@
 # pgroll CLI Reference
 
-Sources: https://pgroll.com/docs/latest/cli; https://github.com/xataio/pgroll/blob/main/cli-definition.json; https://github.com/xataio/pgroll/tree/main/docs/cli
+Sources: https://pgroll.com/docs/latest/cli; https://github.com/xataio/pgroll/blob/v0.16.3/cli-definition.json; https://github.com/xataio/pgroll/tree/v0.16.3/docs/cli
 
 Use `pgroll <command> --help` for the installed release. The latest documented upstream baseline is v0.16.3.
 
@@ -20,22 +20,34 @@ CLI flags override environment variables. Keep PostgreSQL URLs secret and redact
 
 ## Core Commands
 
+`create`, `validate`, `status`, `latest`, and help are planning/inspection
+operations. `init`, `baseline`, `start`, `migrate`, `complete`, `rollback`, and
+raw SQL can change persistent database state and require the confirmation gate
+defined in `SKILL.md`.
+
+Examples below are command references for a human operator; do not run the
+mutating commands automatically.
+
 ```sh
-pgroll init
-pgroll baseline 000_existing_schema ./migrations
+# Read-only/planning:
+pgroll validate migration.yaml
+pgroll status
+pgroll latest schema
+
+# Operator-confirmed mutations:
 pgroll create --name add_customer_region
 pgroll create --empty --name 001_initial_schema --json
-pgroll validate migration.yaml
+pgroll init
+pgroll baseline 000_existing_schema ./migrations
 pgroll start migration.yaml
-pgroll complete
 pgroll rollback
-pgroll status
 ```
 
 - `create` opens interactive construction unless `--empty` is selected.
 - Generated migrations still require semantic review.
-- `start --complete` is only for cases with no old-client overlap.
-- `start --skip-validation` is exceptional and should have explicit justification.
+- `start --complete` and `start --skip-validation` are intentionally omitted
+  from this runbook. Start and validate must be separate reviewed steps;
+  completion must never be combined with start.
 - `complete` and `rollback` operate on the active migration in the configured schema; `complete` takes no migration file in current docs.
 
 ## Directory Workflow
@@ -43,9 +55,6 @@ pgroll status
 ```sh
 pgroll migrate ./migrations
 pgroll migrate ./migrations --expect-one
-pgroll migrate ./migrations --complete \
-  --backfill-batch-size 500 \
-  --backfill-batch-delay 100ms
 ```
 
 `migrate`:
@@ -54,7 +63,8 @@ pgroll migrate ./migrations --complete \
 - sorts filenames lexically;
 - compares filenames/order with database history;
 - completes intermediate migrations;
-- leaves the final migration active unless `--complete` is used.
+- leaves the final migration active. Do not combine this runbook with
+  auto-completion.
 
 Use zero-padded, monotonically sorted migration filenames. `--expect-one` prevents a command from applying multiple outstanding files.
 

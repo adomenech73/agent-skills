@@ -24,16 +24,23 @@ Example shape on the provider:
 
 ```sql
 CREATE ROLE replication_login
-  WITH LOGIN REPLICATION PASSWORD 'SET_OUT_OF_BAND';
+  WITH LOGIN REPLICATION;
 
 GRANT CONNECT ON DATABASE source_db TO replication_login;
 GRANT USAGE ON SCHEMA public TO replication_login;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO replication_login;
+GRANT SELECT ON TABLE public.approved_table_1 TO replication_login;
+GRANT SELECT ON TABLE public.approved_table_2 TO replication_login;
 GRANT USAGE ON SCHEMA pglogical TO replication_login;
-GRANT SELECT ON ALL TABLES IN SCHEMA pglogical TO replication_login;
+GRANT SELECT ON TABLE pglogical.node TO replication_login;
+GRANT SELECT ON TABLE pglogical.replication_set TO replication_login;
+GRANT SELECT ON TABLE pglogical.replication_set_table TO replication_login;
 ```
 
-Do not put a real password in a shell command, SQL file, Git history, log, or chat. Adapt grants to the selected schemas and tables. For future tables, prefer explicit migration-time grants or a reviewed narrowly scoped default-privileges policy.
+Create or rotate the role credential out of band through the approved secret
+manager; do not add a password clause to this SQL. Replace the table placeholders
+only from an approved replication inventory and verify that every grant matches
+that inventory. Do not grant schema-wide `ALL TABLES`. Future tables require an
+explicit migration-time grant reviewed with the table addition.
 
 On the subscriber, use the role under which the subscription is created as a carefully controlled operational identity. It must be able to create and apply the pglogical state required by the chosen Azure-supported model. See [Security](security.md) for the Azure-owned function failure.
 
@@ -55,15 +62,20 @@ SELECT pglogical.create_node(
   dsn := 'host=SOURCE_HOST port=5432 dbname=source_db user=NODE_USER sslmode=require'
 );
 
-SELECT pglogical.replication_set_add_all_tables(
+SELECT pglogical.replication_set_add_table(
   'default',
-  ARRAY['public']
+  'public.approved_table_1'
+);
+
+SELECT pglogical.replication_set_add_table(
+  'default',
+  'public.approved_table_2'
 );
 ```
 
 Supply the node DSN through an approved runtime mechanism if its client context requires credentials. Verify tables have replication identity/primary-key characteristics suitable for updates and deletes.
 
-Inspect selection explicitly:
+Inspect selection and compare it to the approved inventory:
 
 ```sql
 SELECT *
@@ -72,6 +84,9 @@ FROM pglogical.replication_set;
 SELECT *
 FROM pglogical.replication_set_table;
 ```
+
+Do not continue if a table is missing from the inventory or an unapproved table
+is present.
 
 ## Subscriber Schema
 
@@ -163,7 +178,9 @@ Preserve evidence first:
 3. Download and sanitize subscriber logs.
 4. Record schema, role, function ACL, and network evidence.
 5. Confirm there are no active writes or external consumers on the subscriber.
-6. Disable and drop the exact failed subscription with supported pglogical functions:
+6. Build an operator confirmation plan naming the exact subscription,
+   subscriber database, provider slot, and recovery point. Do not run the
+   following removal commands automatically:
 
    ```sql
    SELECT pglogical.alter_subscription_disable('source_to_target', true);

@@ -1,21 +1,22 @@
 # RustFS Helm and Kubernetes Configuration
 
-Sources: https://docs.rustfs.com/en/installation/cloud-native; https://github.com/rustfs/rustfs/tree/main/helm/rustfs; https://charts.rustfs.com/
+Sources: https://docs.rustfs.com/en/installation/cloud-native; https://github.com/rustfs/rustfs/tree/1.0.6/helm/rustfs; https://charts.rustfs.com/
 
 ## Chart Baseline
 
 ```sh
-helm repo add rustfs https://charts.rustfs.com
-helm repo update
-helm search repo rustfs/rustfs --versions
-helm show values rustfs/rustfs --version 1.0.6
+echo "6b8658b00e6520c2c483ec127efb4d3011e57666dd78080e6f37cc3c9048e730  rustfs-1.0.6.tgz" |
+  sha256sum --check -
+helm show values ./rustfs-1.0.6.tgz
 ```
 
-Pin chart and image to 1.0.6 for this skill baseline. Render and inspect changes before applying:
+Pin chart and image for this skill baseline. The reviewed chart archive checksum
+is recorded above; the bundled values render the RustFS image by digest because
+chart 1.0.6 does not expose a dedicated `digest` field. Render and inspect
+changes before applying:
 
 ```sh
-helm template rustfs rustfs/rustfs \
-  --version 1.0.6 \
+helm template rustfs ./rustfs-1.0.6.tgz \
   --namespace rustfs \
   -f assets/kind-values.yaml
 ```

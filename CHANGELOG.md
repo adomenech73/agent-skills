@@ -2,6 +2,15 @@
 
 ## 2026-12-18
 
+### Security
+
+- Added explicit read-only defaults and operator confirmation gates to every skill.
+- Removed pglogical broad administrative-role commands and schema-wide replication grants.
+- Added a trust boundary around downloaded PostgreSQL logs.
+- Hardened the RustFS smoke test to isolated, unique buckets and private temporary files.
+- Pinned operational install examples and GitHub Actions dependencies.
+- Added recursive local-link, supply-chain, credential-shape, and shell validation.
+
 ### Changed
 
 - Expanded the pglogical skill with a generic, reversible Azure Flexible Server log-tracing workflow for permission and worker failures.

@@ -15,7 +15,7 @@ Skill update: 2026-11-22. Server and direct Helm chart baseline: 1.0.6. Operator
 - [Server download and topology guide](https://rustfs.com/download/server/)
 - [Official Helm repository](https://charts.rustfs.com/)
 - [Published 1.0.6 chart](https://charts.rustfs.com/rustfs-1.0.6.tgz)
-- [In-tree Helm chart](https://github.com/rustfs/rustfs/tree/main/helm/rustfs)
+- [In-tree Helm chart](https://github.com/rustfs/rustfs/tree/1.0.6/helm/rustfs)
 - [Operator guide](https://docs.rustfs.com/en/installation/cloud-native/operator)
 - [Operator charts](https://operator.rustfs.com/)
 - [Operator Kubernetes walkthrough](https://rustfs.com/blog/deploy-and-scale-object-storage-on-kubernetes-with-the-rustfs-operator/)
@@ -30,7 +30,7 @@ Skill update: 2026-11-22. Server and direct Helm chart baseline: 1.0.6. Operator
 - [Scaling](https://docs.rustfs.com/en/operations/scaling)
 - [Pre-installation checklists](https://docs.rustfs.com/en/installation/requirement/checklists)
 - [Troubleshooting](https://docs.rustfs.com/en/troubleshooting)
-- [Repository security policy](https://github.com/rustfs/rustfs/blob/main/SECURITY.md)
+- [Repository security policy](https://github.com/rustfs/rustfs/blob/1.0.6/SECURITY.md)
 
 ## Current Release Evidence
 
